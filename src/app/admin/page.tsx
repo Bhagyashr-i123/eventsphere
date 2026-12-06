@@ -42,7 +42,7 @@ function formatDate(date: string | null) {
 async function AdminDashboardContent() {
   await connection();
 
-  const profile = await requireRole("super_admin");
+  await requireRole("super_admin");
   const supabase = await createClient();
 
   const [
@@ -87,7 +87,7 @@ async function AdminDashboardContent() {
     <div className="space-y-8 text-[#F0F4FF]">
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm text-[#8192A2]">Welcome back, {profile.fullName ?? "Super Admin"}</p>
+          <p className="text-sm text-[#8192A2]">Welcome back</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Dashboard Overview</h1>
           <p className="mt-1 text-sm text-[#8192A2]">
             Monitor your events, teams and evaluation activity.
