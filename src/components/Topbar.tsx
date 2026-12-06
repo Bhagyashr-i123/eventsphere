@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import {
   Bell,
   ChevronDown,
   ChevronRight,
+  Loader2,
   LogOut,
   Search,
   User,
   X,
 } from "lucide-react";
-import { logoutAction } from "@/app/actions/auth";
+import { performSignOut } from "@/lib/auth-client";
 
 export interface TopbarSearchTeam {
   team_id: string;
@@ -42,8 +44,11 @@ export default function Topbar({
   userRole,
   searchableTeams,
 }: TopbarProps) {
+  const router = useRouter();
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+  const [isLoggingOut, startLogoutTransition] = useTransition();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -90,7 +95,22 @@ export default function Topbar({
   }, [searchableTeams, searchQuery]);
 
   function togglePanel(panel: Exclude<OpenPanel, null>) {
+    setLogoutError(null);
     setOpenPanel((prev) => (prev === panel ? null : panel));
+  }
+
+  function handleLogout() {
+    setLogoutError(null);
+    startLogoutTransition(async () => {
+      const error = await performSignOut();
+      if (error) {
+        setLogoutError(error);
+        return;
+      }
+      setOpenPanel(null);
+      router.replace("/login");
+      router.refresh();
+    });
   }
 
   return (
@@ -396,16 +416,28 @@ export default function Topbar({
                 )}
               </div>
 
-              <form action={logoutAction} className="pt-1.5">
+              <div className="space-y-1.5 pt-1.5">
+                {logoutError && (
+                  <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">
+                    {logoutError}
+                  </p>
+                )}
                 <button
-                  type="submit"
+                  type="button"
                   role="menuitem"
-                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/10 focus-visible:bg-red-500/10 focus-visible:outline-none"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                  aria-busy={isLoggingOut}
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/10 focus-visible:bg-red-500/10 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <LogOut size={15} />
-                  Log Out
+                  {isLoggingOut ? (
+                    <Loader2 size={15} className="animate-spin" />
+                  ) : (
+                    <LogOut size={15} />
+                  )}
+                  {isLoggingOut ? "Signing out..." : "Log Out"}
                 </button>
-              </form>
+              </div>
             </div>
           )}
         </div>

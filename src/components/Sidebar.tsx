@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import {
   LayoutDashboard, Calendar, Users, Trophy, Star, BarChart3,
   MessageSquare, Settings, LogOut, Zap, FileText, Loader2
 } from "lucide-react";
-import { logoutAction } from "@/app/actions/auth";
-import { createClient } from "@/lib/supabase/client";
+import { performSignOut } from "@/lib/auth-client";
 
 const adminNav = [
   { label: "Dashboard",      href: "/admin",              icon: LayoutDashboard },
@@ -38,6 +37,7 @@ const teamNav = [
 
 export default function Sidebar({ role }: { role: "admin" | "judge" | "team" }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [logoutError, setLogoutError] = useState<string | null>(null);
   const nav = role === "admin" ? adminNav : role === "judge" ? judgeNav : teamNav;
@@ -45,33 +45,13 @@ export default function Sidebar({ role }: { role: "admin" | "judge" | "team" }) 
   function handleLogout() {
     setLogoutError(null);
     startTransition(async () => {
-      try {
-        const browserSupabase = createClient();
-        const { error: browserError } = await browserSupabase.auth.signOut();
-        if (browserError) {
-          setLogoutError(
-            browserError.message || "Failed to sign out. Please try again."
-          );
-          return;
-        }
-        await logoutAction();
-      } catch (err) {
-        const digest =
-          typeof err === "object" &&
-          err !== null &&
-          "digest" in err &&
-          typeof err.digest === "string"
-            ? err.digest
-            : "";
-        if (digest.startsWith("NEXT_REDIRECT")) {
-          throw err;
-        }
-        setLogoutError(
-          err instanceof Error
-            ? err.message
-            : "Failed to sign out. Please try again."
-        );
+      const error = await performSignOut();
+      if (error) {
+        setLogoutError(error);
+        return;
       }
+      router.replace("/login");
+      router.refresh();
     });
   }
 
