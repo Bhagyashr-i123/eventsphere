@@ -396,31 +396,34 @@ export default function TeamsManager({
     const isFull = participantCount >= MAX_PARTICIPANTS;
 
     return (
-      <Card key={team.id} className="border-[#1E2D4D]">
-        <CardContent className="p-5 space-y-4">
+      <Card
+        key={team.id}
+        className="transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3F5378] hover:bg-[#19233B] hover:shadow-[0_14px_32px_rgba(4,7,17,0.52)]"
+      >
+        <CardContent className="space-y-4 p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-semibold text-[#F0F4FF]">
+                <h3 className="text-base font-bold text-[#F8FAFC]">
                   {team.name}
                 </h3>
-                <span className="rounded-md border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-2 py-0.5 font-mono text-xs font-semibold text-[#3A8DFF]">
+                <span className="rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                   {team.code}
                 </span>
                 <Badge label={badge.label} variant={badge.variant} />
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8192A2]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A1AEC2]">
                 <span>
                   Leader:{" "}
-                  <strong className="font-medium text-[#F0F4FF]">
+                  <strong className="font-semibold text-[#F8FAFC]">
                     {team.leader_name}
                   </strong>
                 </span>
                 {!groupByEvent && event && (
                   <span>
                     Event:{" "}
-                    <strong className="font-medium text-[#F0F4FF]">
+                    <strong className="font-semibold text-[#F8FAFC]">
                       {event.name}
                     </strong>
                   </span>
@@ -436,10 +439,10 @@ export default function TeamsManager({
             />
           </div>
 
-          <div className="rounded-xl border border-[#1E2D4D] bg-[#0B1020]/50 p-3.5 space-y-1.5">
+          <div className="space-y-1.5 rounded-xl border border-[#2B3852] bg-[#1C2740]/75 p-3.5">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-medium text-[#F0F4FF]">
-                <FolderKanban className="mr-1.5 inline h-4 w-4 text-[#8B5CF6]" />
+              <p className="text-sm font-semibold text-[#F8FAFC]">
+                <FolderKanban className="mr-1.5 inline h-4 w-4 text-[#22D3EE]" />
                 {team.project_title || "No project title set"}
               </p>
               {team.submission_url && (
@@ -447,14 +450,14 @@ export default function TeamsManager({
                   href={team.submission_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#3A8DFF] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-2 py-0.5 text-xs font-semibold text-[#67E8F9] hover:bg-[#22D3EE]/20"
                 >
                   Submission
                   <ExternalLink className="h-3 w-3" />
                 </a>
               )}
             </div>
-            <p className="line-clamp-2 text-xs text-[#8192A2]">
+            <p className="line-clamp-2 text-xs leading-relaxed text-[#CBD5E1]">
               {team.project_description || "No project description provided."}
             </p>
           </div>
@@ -464,11 +467,11 @@ export default function TeamsManager({
               {team.participants.map((p) => (
                 <span
                   key={p.id}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E2D4D] bg-[#131B2E] px-2.5 py-1 text-xs text-[#F0F4FF]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#2B3852] bg-[#0B1020]/70 px-2.5 py-1 text-xs text-[#F8FAFC]"
                 >
-                  <span className="font-medium">{p.name}</span>
+                  <span className="font-semibold">{p.name}</span>
                   {p.usn && (
-                    <span className="font-mono text-[11px] text-[#8192A2]">
+                    <span className="font-mono text-[11px] text-[#A1AEC2]">
                       ({p.usn})
                     </span>
                   )}
@@ -477,14 +480,14 @@ export default function TeamsManager({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E2D4D] pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2B3852] pt-3.5">
             <Button
               type="button"
               size="sm"
               variant="secondary"
               onClick={() => openParticipantDrawer(team)}
             >
-              <Users className="h-3.5 w-3.5" />
+              <Users className="h-3.5 w-3.5 text-[#22D3EE]" />
               Manage Participants ({participantCount}/{MAX_PARTICIPANTS})
             </Button>
 
@@ -539,13 +542,13 @@ export default function TeamsManager({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#F8FAFC]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#F0F4FF]">
+          <h1 className="text-2xl font-bold tracking-tight">
             Teams &amp; Participants
           </h1>
-          <p className="mt-1 text-sm text-[#8192A2]">
+          <p className="mt-1 text-sm text-[#A1AEC2]">
             Register teams, assign unique team codes, attach project submissions,
             and manage up to 4 participants per team.
           </p>
@@ -561,19 +564,19 @@ export default function TeamsManager({
       </div>
 
       {schemaWarning && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+        <div className="rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/12 px-4 py-3 text-sm text-[#FDE68A]">
           {schemaWarning}
         </div>
       )}
 
       {events.length === 0 && (
-        <Card className="border-amber-500/40">
+        <Card className="border-[#FBBF24]/40">
           <CardContent className="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
             <div>
-              <p className="font-medium text-[#F0F4FF]">
+              <p className="font-semibold text-[#F8FAFC]">
                 No events exist yet.
               </p>
-              <p className="text-sm text-[#8192A2]">
+              <p className="text-sm text-[#A1AEC2]">
                 Create an event first before registering teams and participants.
               </p>
             </div>
@@ -586,17 +589,17 @@ export default function TeamsManager({
 
       {feedback && (
         <div
-          className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm ${
+          className={`es-dropdown-in flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/40 bg-red-500/10 text-red-200"
+              ? "border-[#34D399]/40 bg-[#34D399]/14 text-[#A7F3D0]"
+              : "border-[#FB7185]/45 bg-[#FB7185]/14 text-[#FECDD3]"
           }`}
         >
           <span>{feedback.text}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="ml-4 text-xs opacity-75 hover:opacity-100 cursor-pointer"
+            className="ml-4 cursor-pointer opacity-75 hover:opacity-100"
             aria-label="Dismiss message"
           >
             <X className="h-4 w-4" />
@@ -605,8 +608,8 @@ export default function TeamsManager({
       )}
 
       {isTeamFormOpen && (
-        <Card className="border-[#3A8DFF]/40">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+        <Card className="es-modal-in border-[#8B5CF6]/45 bg-[#1C2740]">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-[#2B3852] pb-4">
             <CardTitle>
               {editingTeam ? `Edit Team: ${editingTeam.name}` : "Add New Team"}
             </CardTitle>
@@ -614,7 +617,7 @@ export default function TeamsManager({
               <X className="h-4 w-4" />
             </Button>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-5">
             <form onSubmit={handleTeamSubmit} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2">
@@ -629,7 +632,7 @@ export default function TeamsManager({
                         event_id: e.target.value,
                       }))
                     }
-                    className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                    className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                   >
                     <option value="" disabled>
                       Select an event...
@@ -653,7 +656,7 @@ export default function TeamsManager({
                         status: e.target.value as TeamStatus,
                       }))
                     }
-                    className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                    className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                   >
                     <option value="registered">Registered</option>
                     <option value="submitted">Submitted</option>
@@ -702,7 +705,7 @@ export default function TeamsManager({
                       }
                       title="Generate random unique code"
                     >
-                      <Sparkles className="h-4 w-4" />
+                      <Sparkles className="h-4 w-4 text-[#22D3EE]" />
                       Generate
                     </Button>
                   </div>
@@ -768,12 +771,12 @@ export default function TeamsManager({
                         project_description: e.target.value,
                       }))
                     }
-                    className="flex w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2.5 text-sm text-[#F0F4FF] placeholder:text-[#8192A2]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                    className="flex w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1AEC2]/60 focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex items-center justify-end gap-3 border-t border-[#2B3852] pt-4">
                 <Button
                   type="button"
                   variant="outline"
@@ -795,10 +798,11 @@ export default function TeamsManager({
         </Card>
       )}
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Search & Filters */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#2B3852] bg-[#151D31] p-4 shadow-[0_8px_24px_rgba(4,7,17,0.35)] lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8192A2]" />
+          <div className="relative max-w-md flex-1">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1AEC2]" />
             <Input
               placeholder="Search team name, code, leader, project, or USN..."
               value={searchQuery}
@@ -811,7 +815,7 @@ export default function TeamsManager({
             aria-label="Filter teams by event"
             value={selectedEventFilter}
             onChange={(e) => setSelectedEventFilter(e.target.value)}
-            className="h-11 rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+            className="h-10 rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
           >
             <option value="all">All Events ({initialTeams.length} teams)</option>
             {events.map((ev) => (
@@ -822,7 +826,7 @@ export default function TeamsManager({
           </select>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <Button
             type="button"
             size="sm"
@@ -845,12 +849,15 @@ export default function TeamsManager({
       {filteredTeams.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <p className="text-base font-medium text-[#F0F4FF]">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2B3852] bg-[#1C2740] text-[#22D3EE]">
+              <Users className="h-5 w-5" />
+            </div>
+            <p className="text-base font-semibold text-[#F8FAFC]">
               {initialTeams.length === 0
                 ? "No teams registered yet."
                 : "No teams match your current filter."}
             </p>
-            <p className="mt-1 text-sm text-[#8192A2]">
+            <p className="mt-1 text-sm text-[#A1AEC2]">
               {initialTeams.length === 0
                 ? "Click Add Team to register a team and assign a unique code."
                 : "Try selecting another event or clearing the search bar."}
@@ -868,17 +875,17 @@ export default function TeamsManager({
       ) : groupByEvent ? (
         <div className="space-y-8">
           {groupedTeams.map(({ eventId, event, teams }) => (
-            <section key={eventId} className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2D4D] pb-2">
+            <section key={eventId} className="space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2B3852] pb-2.5">
                 <div className="flex items-center gap-2.5">
-                  <h2 className="text-lg font-semibold text-[#F0F4FF]">
+                  <h2 className="text-lg font-bold tracking-tight text-[#F8FAFC]">
                     {event?.name ?? "Unassigned Event"}
                   </h2>
                   {event && (
                     <Badge label={event.status.toUpperCase()} variant="blue" />
                   )}
                 </div>
-                <span className="text-xs font-medium text-[#8192A2]">
+                <span className="text-xs font-semibold tabular-nums text-[#A1AEC2]">
                   {teams.length} {teams.length === 1 ? "team" : "teams"}
                 </span>
               </div>
@@ -897,19 +904,19 @@ export default function TeamsManager({
 
       {managingTeam && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040711]/75 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={`Manage participants for ${managingTeam.name}`}
         >
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#3A8DFF]/40 bg-[#0B1020] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-4 border-b border-[#1E2D4D] pb-4">
+          <div className="es-modal-in max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#2B3852] bg-[#1C2740] p-6 shadow-[0_24px_64px_rgba(4,7,17,0.85)]">
+            <div className="flex items-start justify-between gap-4 border-b border-[#2B3852] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-bold text-[#F0F4FF]">
+                  <h2 className="text-xl font-bold text-[#F8FAFC]">
                     {managingTeam.name}
                   </h2>
-                  <span className="rounded-md border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-2 py-0.5 font-mono text-xs text-[#3A8DFF]">
+                  <span className="rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                     {managingTeam.code}
                   </span>
                   <Badge
@@ -921,7 +928,7 @@ export default function TeamsManager({
                     }
                   />
                 </div>
-                <p className="mt-1 text-xs text-[#8192A2]">
+                <p className="mt-1 text-xs text-[#A1AEC2]">
                   Event:{" "}
                   {eventMap.get(managingTeam.event_id)?.name ?? "Unknown"} ·
                   Maximum 4 participants enforced per team
@@ -938,10 +945,10 @@ export default function TeamsManager({
 
             {participantFeedback && (
               <div
-                className={`mt-4 flex items-center justify-between rounded-xl border px-4 py-3 text-sm ${
+                className={`mt-4 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
                   participantFeedback.type === "success"
-                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-                    : "border-red-500/40 bg-red-500/10 text-red-200"
+                    ? "border-[#34D399]/40 bg-[#34D399]/14 text-[#A7F3D0]"
+                    : "border-[#FB7185]/45 bg-[#FB7185]/14 text-[#FECDD3]"
                 }`}
               >
                 <span>{participantFeedback.text}</span>
@@ -956,13 +963,13 @@ export default function TeamsManager({
             )}
 
             <div className="mt-5 space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#8192A2]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                 Current Roster ({managingTeam.participants.length}/
                 {MAX_PARTICIPANTS})
               </h3>
 
               {managingTeam.participants.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#1E2D4D] p-5 text-center text-sm text-[#8192A2]">
+                <div className="rounded-xl border border-dashed border-[#2B3852] bg-[#151D31] p-5 text-center text-sm text-[#A1AEC2]">
                   No participants added yet. Add up to {MAX_PARTICIPANTS}{" "}
                   participants below.
                 </div>
@@ -971,14 +978,14 @@ export default function TeamsManager({
                   {managingTeam.participants.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-xl border border-[#1E2D4D] bg-[#131B2E]/70 p-3.5 space-y-2"
+                      className="space-y-2 rounded-xl border border-[#2B3852] bg-[#151D31] p-3.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="font-semibold text-[#F0F4FF]">
+                          <p className="font-semibold text-[#F8FAFC]">
                             {p.name}
                           </p>
-                          <p className="font-mono text-xs text-[#3A8DFF]">
+                          <p className="font-mono text-xs font-medium text-[#22D3EE]">
                             USN: {p.usn || "—"}
                           </p>
                         </div>
@@ -988,22 +995,22 @@ export default function TeamsManager({
                         />
                       </div>
 
-                      <div className="space-y-1 text-xs text-[#8192A2]">
+                      <div className="space-y-1 text-xs text-[#CBD5E1]">
                         <p className="flex items-center gap-1.5">
-                          <Building2 className="h-3.5 w-3.5 shrink-0" />
+                          <Building2 className="h-3.5 w-3.5 shrink-0 text-[#A1AEC2]" />
                           <span>{p.department || "No department"}</span>
                         </p>
                         <p className="flex items-center gap-1.5 truncate">
-                          <Mail className="h-3.5 w-3.5 shrink-0" />
+                          <Mail className="h-3.5 w-3.5 shrink-0 text-[#A1AEC2]" />
                           <span className="truncate">{p.email}</span>
                         </p>
                         <p className="flex items-center gap-1.5">
-                          <Phone className="h-3.5 w-3.5 shrink-0" />
+                          <Phone className="h-3.5 w-3.5 shrink-0 text-[#A1AEC2]" />
                           <span>{p.phone || "No phone"}</span>
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-end gap-2 border-t border-[#1E2D4D] pt-2">
+                      <div className="flex items-center justify-end gap-2 border-t border-[#2B3852] pt-2.5">
                         <Button
                           type="button"
                           size="sm"
@@ -1033,10 +1040,10 @@ export default function TeamsManager({
               )}
             </div>
 
-            <div className="mt-6 border-t border-[#1E2D4D] pt-5">
+            <div className="mt-6 border-t border-[#2B3852] pt-5">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#F0F4FF]">
-                  <UserPlus className="h-4 w-4 text-[#3A8DFF]" />
+                <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
+                  <UserPlus className="h-4 w-4 text-[#22D3EE]" />
                   {editingParticipant
                     ? `Edit Participant: ${editingParticipant.name}`
                     : "Add Participant"}
@@ -1057,7 +1064,7 @@ export default function TeamsManager({
 
               {!editingParticipant &&
               managingTeam.participants.length >= MAX_PARTICIPANTS ? (
-                <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200">
+                <div className="rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/12 p-4 text-sm text-[#FDE68A]">
                   This team has reached the maximum of {MAX_PARTICIPANTS}{" "}
                   participants. Remove an existing participant or click{" "}
                   <strong>Edit</strong> on a card above to update details.
@@ -1175,10 +1182,10 @@ export default function TeamsManager({
                             role_in_team: role,
                           }))
                         }
-                        className={`rounded-lg border px-2.5 py-1 text-xs transition-colors cursor-pointer ${
+                        className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                           participantForm.role_in_team === role
-                            ? "border-[#3A8DFF] bg-[#3A8DFF]/20 text-[#F0F4FF]"
-                            : "border-[#1E2D4D] bg-[#131B2E]/60 text-[#8192A2] hover:text-[#F0F4FF]"
+                            ? "border-[#8B5CF6] bg-[#8B5CF6]/20 text-[#DDD6FE]"
+                            : "border-[#2B3852] bg-[#151D31] text-[#A1AEC2] hover:border-[#3D5075] hover:text-[#F8FAFC]"
                         }`}
                       >
                         {role}

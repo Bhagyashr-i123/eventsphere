@@ -55,26 +55,31 @@ const CRITERIA: Array<{
   >;
   label: string;
   description: string;
+  dot: string;
 }> = [
   {
     key: "innovation",
     label: "Innovation (0–25)",
     description: "Originality, creativity, and problem-solving novelty.",
+    dot: "bg-[#8B5CF6]",
   },
   {
     key: "execution",
     label: "Execution (0–25)",
     description: "Technical implementation quality, completeness, and depth.",
+    dot: "bg-[#22D3EE]",
   },
   {
     key: "presentation",
     label: "Presentation (0–25)",
     description: "Clarity of demo, communication, and architecture explanation.",
+    dot: "bg-[#34D399]",
   },
   {
     key: "impact",
     label: "Impact (0–25)",
     description: "Practical usefulness, feasibility, and real-world value.",
+    dot: "bg-[#FB7185]",
   },
 ];
 
@@ -298,11 +303,13 @@ export default function EvaluationWorkspace({
   }
 
   return (
-    <div className="space-y-6 text-[#F0F4FF]">
+    <div className="space-y-6 text-[#F8FAFC]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Evaluation Workspace</h1>
-          <p className="mt-1 text-sm text-[#8192A2]">
+          <h1 className="text-2xl font-bold tracking-tight">
+            Evaluation Workspace
+          </h1>
+          <p className="mt-1 text-sm text-[#A1AEC2]">
             Retrieve an assigned team using its unique team code and submit your
             evaluation scores.
           </p>
@@ -310,20 +317,20 @@ export default function EvaluationWorkspace({
 
         <Link href="/judge/teams">
           <Button variant="outline">
-            <Users className="h-4 w-4" />
+            <Users className="h-4 w-4 text-[#22D3EE]" />
             My Assigned Teams
           </Button>
         </Link>
       </div>
 
-      <Card className="border-[#3A8DFF]/30">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Search className="h-5 w-5 text-[#3A8DFF]" />
+      <Card className="border-[#8B5CF6]/35">
+        <CardHeader className="border-b border-[#2B3852]">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Search className="h-4 w-4 text-[#22D3EE]" />
             Team Code Lookup
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 pt-5">
           <form
             onSubmit={handleLookup}
             className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -333,7 +340,7 @@ export default function EvaluationWorkspace({
               <Input
                 id="lookup-team-code"
                 required
-                placeholder="Enter assigned team code"
+                placeholder="Enter assigned team code (e.g. ES-A1B2)"
                 className="font-mono uppercase"
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
@@ -347,9 +354,9 @@ export default function EvaluationWorkspace({
           </form>
 
           {lookupError && (
-            <div className="flex items-center justify-between rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <div className="es-dropdown-in flex items-center justify-between rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/14 px-4 py-3 text-sm text-[#FECDD3]">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#FB7185]" />
                 <span>{lookupError}</span>
               </div>
               <button
@@ -366,44 +373,45 @@ export default function EvaluationWorkspace({
       </Card>
 
       {activeTeam && (
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
+        <div className="es-animate-in grid grid-cols-1 gap-6 xl:grid-cols-5">
+          {/* Team brief */}
           <Card className="xl:col-span-2">
-            <CardHeader className="border-b border-[#1E2D4D] pb-4">
+            <CardHeader className="border-b border-[#2B3852] pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#3A8DFF]">
+                <span className="rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                   {activeTeam.team_code}
                 </span>
                 <Badge
                   label={`Event: ${activeTeam.event_status}`}
                   variant={
-                    activeTeam.event_status === "judging" ? "violet" : "muted"
+                    activeTeam.event_status === "judging" ? "coral" : "muted"
                   }
                 />
               </div>
-              <CardTitle className="mt-2 text-xl">
+              <CardTitle className="mt-2 text-xl font-bold text-[#F8FAFC]">
                 {activeTeam.team_name}
               </CardTitle>
-              <p className="text-xs text-[#8192A2]">
+              <p className="text-xs font-medium text-[#A1AEC2]">
                 Event: {activeTeam.event_name}
               </p>
             </CardHeader>
 
             <CardContent className="space-y-5 pt-5 text-sm">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8192A2]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A1AEC2]">
                   Team Leader
                 </p>
-                <p className="mt-1 font-medium text-[#F0F4FF]">
+                <p className="mt-1 font-semibold text-[#F8FAFC]">
                   {activeTeam.leader_name || "Not specified"}
                 </p>
               </div>
 
-              <div className="space-y-2 rounded-xl border border-[#1E2D4D] bg-[#0B1020]/50 p-4">
-                <p className="flex items-center gap-2 font-semibold text-[#F0F4FF]">
-                  <FolderKanban className="h-4 w-4 text-[#8B5CF6]" />
+              <div className="space-y-2 rounded-xl border border-[#2B3852] bg-[#1C2740]/75 p-4">
+                <p className="flex items-center gap-2 font-semibold text-[#F8FAFC]">
+                  <FolderKanban className="h-4 w-4 text-[#22D3EE]" />
                   {activeTeam.project_title || "No project title set"}
                 </p>
-                <p className="whitespace-pre-wrap text-xs leading-relaxed text-[#8192A2]">
+                <p className="whitespace-pre-wrap text-xs leading-relaxed text-[#CBD5E1]">
                   {activeTeam.project_description ||
                     "No project description provided."}
                 </p>
@@ -414,7 +422,7 @@ export default function EvaluationWorkspace({
                       href={activeTeam.submission_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A8DFF] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline"
                     >
                       Open Submission Link
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -424,11 +432,11 @@ export default function EvaluationWorkspace({
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8192A2]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A1AEC2]">
                   Team Participants ({activeTeam.participants.length})
                 </p>
                 {activeTeam.participants.length === 0 ? (
-                  <p className="mt-2 text-xs text-[#8192A2]">
+                  <p className="mt-2 text-xs text-[#A1AEC2]">
                     No participant entries listed for this team.
                   </p>
                 ) : (
@@ -436,9 +444,9 @@ export default function EvaluationWorkspace({
                     {activeTeam.participants.map((participant, idx) => (
                       <li
                         key={`${participant.name}-${idx}`}
-                        className="flex items-center justify-between rounded-lg border border-[#1E2D4D] bg-[#0B1020]/40 px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-xl border border-[#2B3852] bg-[#1C2740]/75 px-3 py-2 text-xs"
                       >
-                        <span className="font-medium text-[#F0F4FF]">
+                        <span className="font-semibold text-[#F8FAFC]">
                           {participant.name}
                         </span>
                         <Badge
@@ -453,8 +461,9 @@ export default function EvaluationWorkspace({
             </CardContent>
           </Card>
 
+          {/* Evaluation form */}
           <Card className="xl:col-span-3">
-            <CardHeader className="border-b border-[#1E2D4D] pb-4">
+            <CardHeader className="border-b border-[#2B3852] pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="text-lg">Project Evaluation</CardTitle>
                 <Badge
@@ -478,12 +487,12 @@ export default function EvaluationWorkspace({
 
             <CardContent className="pt-5">
               {submitSuccessMessage && submittedResult && (
-                <div className="mb-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+                <div className="es-dropdown-in mb-5 rounded-xl border border-[#34D399]/40 bg-[#34D399]/14 p-4 text-sm text-[#A7F3D0]">
                   <div className="flex items-center gap-2 font-semibold">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34D399]" />
                     <span>{submitSuccessMessage}</span>
                   </div>
-                  <p className="mt-1 text-xs text-emerald-200/80">
+                  <p className="mt-1 text-xs text-[#6EE7B7]">
                     Recorded by PostgreSQL at{" "}
                     {new Date(submittedResult.submitted_at).toLocaleString()}.
                   </p>
@@ -491,16 +500,16 @@ export default function EvaluationWorkspace({
               )}
 
               {activeTeam.already_evaluated ? (
-                <div className="space-y-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-sm">
+                <div className="space-y-4 rounded-xl border border-[#34D399]/35 bg-[#34D399]/10 p-5 text-sm">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#34D399]" />
                     <div>
-                      <p className="font-semibold text-[#F0F4FF]">
+                      <p className="font-semibold text-[#F8FAFC]">
                         Evaluation Submitted
                       </p>
-                      <p className="mt-1 text-xs text-[#8192A2]">
+                      <p className="mt-1 text-xs text-[#CBD5E1]">
                         You have already evaluated{" "}
-                        <strong className="text-[#F0F4FF]">
+                        <strong className="text-[#F8FAFC]">
                           {activeTeam.team_name}
                         </strong>
                         . Duplicate evaluations are blocked to preserve scoring
@@ -522,11 +531,13 @@ export default function EvaluationWorkspace({
                   </div>
                 </div>
               ) : !activeTeam.can_evaluate ? (
-                <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-200">
-                  <Lock className="mt-0.5 h-5 w-5 shrink-0" />
+                <div className="flex items-start gap-3 rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/12 p-5 text-sm text-[#FDE68A]">
+                  <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#FBBF24]" />
                   <div>
-                    <p className="font-semibold">Evaluation Currently Locked</p>
-                    <p className="mt-1 text-xs text-amber-200/80">
+                    <p className="font-semibold text-[#F8FAFC]">
+                      Evaluation Currently Locked
+                    </p>
+                    <p className="mt-1 text-xs text-[#FDE68A]/90">
                       Scores can only be submitted while the event status is{" "}
                       <span className="font-mono font-semibold">judging</span>{" "}
                       (current status:{" "}
@@ -543,7 +554,7 @@ export default function EvaluationWorkspace({
                   className="space-y-5"
                 >
                   {formError && (
-                    <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                    <div className="rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/14 px-4 py-3 text-sm text-[#FECDD3]">
                       {formError}
                     </div>
                   )}
@@ -552,12 +563,16 @@ export default function EvaluationWorkspace({
                     {CRITERIA.map((criterion) => (
                       <div
                         key={criterion.key}
-                        className="space-y-1.5 rounded-xl border border-[#1E2D4D] bg-[#0B1020]/50 p-3.5"
+                        className="space-y-2 rounded-xl border border-[#2B3852] bg-[#1C2740]/75 p-4"
                       >
-                        <Label htmlFor={`score-${criterion.key}`}>
+                        <Label
+                          htmlFor={`score-${criterion.key}`}
+                          className="flex items-center gap-2 text-[#F8FAFC]"
+                        >
+                          <span className={`h-2 w-2 rounded-full ${criterion.dot}`} />
                           {criterion.label} *
                         </Label>
-                        <p className="text-xs text-[#8192A2]">
+                        <p className="text-xs text-[#A1AEC2]">
                           {criterion.description}
                         </p>
                         <Input
@@ -581,20 +596,20 @@ export default function EvaluationWorkspace({
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-[#3A8DFF]/30 bg-[#3A8DFF]/10 p-4">
+                  <div className="rounded-xl border border-[#8B5CF6]/40 bg-gradient-to-r from-[#8B5CF6]/18 to-[#22D3EE]/10 p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#3A8DFF]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#C4B5FD]">
                           Total Score Preview
                         </p>
-                        <p className="text-xs text-[#8192A2]">
+                        <p className="mt-0.5 text-xs text-[#A1AEC2]">
                           Calculated on submission by PostgreSQL (
                           {previewCalculation.enteredCount}/4 criteria entered)
                         </p>
                       </div>
-                      <p className="text-2xl font-bold tabular-nums text-[#F0F4FF]">
+                      <p className="text-2xl font-bold tabular-nums text-[#F8FAFC]">
                         {previewCalculation.total}
-                        <span className="text-sm font-normal text-[#8192A2]">
+                        <span className="text-sm font-medium text-[#A1AEC2]">
                           {" "}
                           / 100
                         </span>
@@ -619,17 +634,17 @@ export default function EvaluationWorkspace({
                           comments: e.target.value,
                         }))
                       }
-                      className="flex w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2.5 text-sm text-[#F0F4FF] placeholder:text-[#8192A2]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF] disabled:opacity-50"
+                      className="flex w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#A1AEC2]/60 transition-all focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35 disabled:bg-[#080D19] disabled:opacity-60"
                     />
                   </div>
 
                   {isConfirming ? (
-                    <div className="space-y-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
+                    <div className="es-modal-in space-y-4 rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/12 p-4">
                       <div>
-                        <p className="text-sm font-semibold text-amber-200">
+                        <p className="text-sm font-semibold text-[#F8FAFC]">
                           Confirm Final Evaluation Submission
                         </p>
-                        <p className="mt-1 text-xs text-amber-200/80">
+                        <p className="mt-1 text-xs text-[#FDE68A]">
                           Scores are immutable once submitted for{" "}
                           <strong>
                             {activeTeam.team_name} ({activeTeam.team_code})
@@ -639,43 +654,45 @@ export default function EvaluationWorkspace({
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
-                        <div className="rounded-lg bg-[#0B1020]/70 p-2.5">
-                          <span className="text-[#8192A2]">Innovation</span>
-                          <p className="mt-0.5 font-bold text-[#F0F4FF]">
+                        <div className="rounded-lg border border-[#2B3852] bg-[#151D31] p-2.5">
+                          <span className="text-[#A1AEC2]">Innovation</span>
+                          <p className="mt-0.5 font-bold tabular-nums text-[#F8FAFC]">
                             {scores.innovation}/25
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0B1020]/70 p-2.5">
-                          <span className="text-[#8192A2]">Execution</span>
-                          <p className="mt-0.5 font-bold text-[#F0F4FF]">
+                        <div className="rounded-lg border border-[#2B3852] bg-[#151D31] p-2.5">
+                          <span className="text-[#A1AEC2]">Execution</span>
+                          <p className="mt-0.5 font-bold tabular-nums text-[#F8FAFC]">
                             {scores.execution}/25
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0B1020]/70 p-2.5">
-                          <span className="text-[#8192A2]">Presentation</span>
-                          <p className="mt-0.5 font-bold text-[#F0F4FF]">
+                        <div className="rounded-lg border border-[#2B3852] bg-[#151D31] p-2.5">
+                          <span className="text-[#A1AEC2]">Presentation</span>
+                          <p className="mt-0.5 font-bold tabular-nums text-[#F8FAFC]">
                             {scores.presentation}/25
                           </p>
                         </div>
-                        <div className="rounded-lg bg-[#0B1020]/70 p-2.5">
-                          <span className="text-[#8192A2]">Impact</span>
-                          <p className="mt-0.5 font-bold text-[#F0F4FF]">
+                        <div className="rounded-lg border border-[#2B3852] bg-[#151D31] p-2.5">
+                          <span className="text-[#A1AEC2]">Impact</span>
+                          <p className="mt-0.5 font-bold tabular-nums text-[#F8FAFC]">
                             {scores.impact}/25
                           </p>
                         </div>
-                        <div className="rounded-lg border border-[#3A8DFF]/40 bg-[#3A8DFF]/15 p-2.5">
-                          <span className="text-[#3A8DFF]">Total Preview</span>
-                          <p className="mt-0.5 font-bold text-[#F0F4FF]">
+                        <div className="rounded-lg border border-[#8B5CF6]/45 bg-[#8B5CF6]/18 p-2.5">
+                          <span className="font-medium text-[#C4B5FD]">
+                            Total Preview
+                          </span>
+                          <p className="mt-0.5 font-bold tabular-nums text-[#F8FAFC]">
                             {previewCalculation.total}/100
                           </p>
                         </div>
                       </div>
 
-                      <div className="rounded-lg bg-[#0B1020]/70 p-2.5 text-xs">
-                        <span className="text-[#8192A2]">
+                      <div className="rounded-lg border border-[#2B3852] bg-[#151D31] p-3 text-xs">
+                        <span className="font-medium text-[#A1AEC2]">
                           Feedback &amp; Comments
                         </span>
-                        <p className="mt-0.5 whitespace-pre-wrap text-[#F0F4FF]">
+                        <p className="mt-1 whitespace-pre-wrap text-[#F8FAFC]">
                           {scores.comments.trim() || "No feedback provided"}
                         </p>
                       </div>

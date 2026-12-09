@@ -7,21 +7,27 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 
-export default function Button({ variant = "primary", size = "md", loading, children, className = "", disabled, ...rest }: ButtonProps) {
-  const base = "inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+export default function Button({
+  variant = "primary",
+  size = "md",
+  loading,
+  children,
+  className = "",
+  disabled,
+  ...rest
+}: ButtonProps) {
+  const base =
+    "inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-150 active:scale-[0.975] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6] focus:ring-offset-2 focus:ring-offset-[#0B1020] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
   const variants: Record<string, string> = {
-    primary:   "text-white focus:ring-blue-500",
-    secondary: "focus:ring-slate-500",
-    danger:    "focus:ring-red-500",
-    ghost:     "focus:ring-slate-500",
-  };
-
-  const inlineStyles: Record<string, React.CSSProperties> = {
-    primary:   { background: "linear-gradient(135deg, var(--color-blue), var(--color-blue-dark))", color: "white" },
-    secondary: { background: "var(--color-card)", border: "1px solid var(--color-border)", color: "var(--color-text)" },
-    danger:    { background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", color: "var(--color-red)" },
-    ghost:     { background: "transparent", color: "var(--color-muted)" },
+    primary:
+      "bg-gradient-to-r from-[#8B5CF6] to-[#6366F1] text-white shadow-[0_4px_16px_rgba(139,92,246,0.3)] hover:from-[#9D74FF] hover:to-[#7477F8] hover:shadow-[0_6px_22px_rgba(139,92,246,0.45)]",
+    secondary:
+      "bg-[#1C2740] border border-[#2B3852] text-[#F8FAFC] hover:bg-[#233150] hover:border-[#3D5075]",
+    danger:
+      "bg-[#FB7185]/14 border border-[#FB7185]/35 text-[#FDA4AF] hover:bg-[#FB7185]/22 hover:border-[#FB7185]/55",
+    ghost:
+      "bg-transparent text-[#A1AEC2] hover:bg-[#1C2740] hover:text-[#F8FAFC]",
   };
 
   const sizes: Record<string, string> = {
@@ -31,13 +37,16 @@ export default function Button({ variant = "primary", size = "md", loading, chil
   };
 
   return (
-    <button className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-      style={inlineStyles[variant]}
+    <button
+      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={disabled || loading}
-      {...rest}>
+      {...rest}
+    >
       {loading ? (
-        <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-      ) : children}
+        <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
+      ) : (
+        children
+      )}
     </button>
   );
 }

@@ -23,7 +23,7 @@ export default function AdminResultsPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-48 animate-pulse rounded-2xl border border-[#1E2D4D] bg-[#131B2E]/60" />
+        <div className="h-48 animate-pulse rounded-2xl border border-[#2B3852] bg-[#151D31]" />
       }
     >
       <ResultsContent />

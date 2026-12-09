@@ -312,11 +312,11 @@ export default function JudgesManager({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-[#F8FAFC]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#F0F4FF]">Judges</h1>
-          <p className="mt-1 text-sm text-[#8192A2]">
+          <h1 className="text-2xl font-bold tracking-tight">Judges</h1>
+          <p className="mt-1 text-sm text-[#A1AEC2]">
             Registered judge accounts and team assignment management from Supabase.
           </p>
         </div>
@@ -331,10 +331,10 @@ export default function JudgesManager({
 
       {feedback && (
         <div
-          className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm ${
+          className={`es-dropdown-in flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/40 bg-red-500/10 text-red-200"
+              ? "border-[#34D399]/40 bg-[#34D399]/14 text-[#A7F3D0]"
+              : "border-[#FB7185]/45 bg-[#FB7185]/14 text-[#FECDD3]"
           }`}
         >
           <span>{feedback.text}</span>
@@ -349,55 +349,90 @@ export default function JudgesManager({
         </div>
       )}
 
+      {/* Summary Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
+        <Card
+          className="relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FBBF24]/45 hover:bg-[#19233B]"
+          style={{
+            backgroundImage:
+              "radial-gradient(120% 90% at 100% 0%, rgba(251,191,36,0.16), transparent 60%)",
+          }}
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FBBF24] to-[#FB7185]" />
           <CardContent className="flex items-center justify-between p-5">
             <div>
-              <p className="text-xs text-[#8192A2]">Registered Judges</p>
-              <p className="mt-1 text-3xl font-bold text-[#3A8DFF]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#A1AEC2]">
+                Registered Judges
+              </p>
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#F8FAFC]">
                 {judges.length}
               </p>
             </div>
-            <Gavel className="h-6 w-6 text-[#3A8DFF]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/16 text-[#FDE68A]">
+              <Gavel className="h-5 w-5" />
+            </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card
+          className="relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/45 hover:bg-[#19233B]"
+          style={{
+            backgroundImage:
+              "radial-gradient(120% 90% at 100% 0%, rgba(139,92,246,0.18), transparent 60%)",
+          }}
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]" />
           <CardContent className="flex items-center justify-between p-5">
             <div>
-              <p className="text-xs text-[#8192A2]">Assigned Team Slots</p>
-              <p className="mt-1 text-3xl font-bold text-[#8B5CF6]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#A1AEC2]">
+                Assigned Team Slots
+              </p>
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#C4B5FD]">
                 {detailedAssignments.length}
               </p>
             </div>
-            <Users className="h-6 w-6 text-[#8B5CF6]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/18 text-[#C4B5FD]">
+              <Users className="h-5 w-5" />
+            </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card
+          className="relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#34D399]/45 hover:bg-[#19233B]"
+          style={{
+            backgroundImage:
+              "radial-gradient(120% 90% at 100% 0%, rgba(52,211,153,0.18), transparent 60%)",
+          }}
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#34D399] to-[#22D3EE]" />
           <CardContent className="flex items-center justify-between p-5">
             <div>
-              <p className="text-xs text-[#8192A2]">Evaluations Submitted</p>
-              <p className="mt-1 text-3xl font-bold text-emerald-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#A1AEC2]">
+                Evaluations Submitted
+              </p>
+              <p className="mt-1 text-3xl font-bold tabular-nums text-[#34D399]">
                 {totalEvaluations}
               </p>
             </div>
-            <ClipboardCheck className="h-6 w-6 text-emerald-400" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#34D399]/40 bg-[#34D399]/18 text-[#6EE7B7]">
+              <ClipboardCheck className="h-5 w-5" />
+            </div>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="border-[#3A8DFF]/30">
-        <CardHeader>
+      {/* Assign Judge */}
+      <Card className="border-[#8B5CF6]/35">
+        <CardHeader className="border-b border-[#2B3852]">
           <CardTitle className="flex items-center gap-2">
-            <Link2 className="h-5 w-5 text-[#3A8DFF]" />
+            <Link2 className="h-5 w-5 text-[#22D3EE]" />
             Assign Judge to Team
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-5">
           {events.length === 0 ? (
-            <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-dashed border-[#1E2D4D] p-5 sm:flex-row sm:items-center">
-              <p className="text-sm text-[#8192A2]">
+            <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-dashed border-[#2B3852] bg-[#0B1020]/50 p-5 sm:flex-row sm:items-center">
+              <p className="text-sm text-[#A1AEC2]">
                 No events created yet. Create an event and teams before
                 assigning judges.
               </p>
@@ -406,16 +441,21 @@ export default function JudgesManager({
               </Link>
             </div>
           ) : judges.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#1E2D4D] p-5 text-sm text-[#8192A2]">
+            <div className="rounded-xl border border-dashed border-[#2B3852] bg-[#0B1020]/50 p-5 text-sm text-[#A1AEC2]">
               No judge accounts registered yet. Judges must exist in{" "}
-              <span className="font-mono text-[#F0F4FF]">profiles</span> with
-              role <span className="font-mono text-[#3A8DFF]">judge</span> before
-              assigning teams.
+              <span className="font-mono font-semibold text-[#F8FAFC]">
+                profiles
+              </span>{" "}
+              with role{" "}
+              <span className="font-mono font-semibold text-[#C4B5FD]">
+                judge
+              </span>{" "}
+              before assigning teams.
             </div>
           ) : (
             <form onSubmit={handleAssign} className="space-y-4">
               {assignError && (
-                <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                <div className="rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/14 px-4 py-3 text-sm text-[#FECDD3]">
                   {assignError}
                 </div>
               )}
@@ -426,7 +466,7 @@ export default function JudgesManager({
                     id="assign-event"
                     value={effectiveEventId}
                     onChange={(e) => handleEventChange(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                    className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                   >
                     {events.map((ev) => (
                       <option key={ev.id} value={ev.id}>
@@ -443,7 +483,7 @@ export default function JudgesManager({
                     value={effectiveTeamId}
                     onChange={(e) => setSelectedTeamId(e.target.value)}
                     disabled={teamsForSelectedEvent.length === 0}
-                    className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF] disabled:opacity-50"
+                    className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35 disabled:bg-[#080D19] disabled:opacity-60"
                   >
                     {teamsForSelectedEvent.length === 0 ? (
                       <option value="">No eligible teams in this event</option>
@@ -463,7 +503,7 @@ export default function JudgesManager({
                     id="assign-judge"
                     value={effectiveJudgeId}
                     onChange={(e) => setSelectedJudgeId(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                    className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3.5 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                   >
                     {judges.map((judge) => (
                       <option key={judge.id} value={judge.id}>
@@ -477,20 +517,20 @@ export default function JudgesManager({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="text-xs text-[#8192A2]">
+                <div className="text-xs text-[#A1AEC2]">
                   {teamsForSelectedEvent.length === 0 ? (
                     <span>
                       No active teams available for the selected event.{" "}
                       <Link
                         href={`/admin/teams?eventId=${effectiveEventId}`}
-                        className="text-[#3A8DFF] hover:underline"
+                        className="font-semibold text-[#22D3EE] hover:underline"
                       >
                         Add a team first
                       </Link>
                       .
                     </span>
                   ) : isDuplicateSelection ? (
-                    <span className="text-amber-300">
+                    <span className="font-medium text-[#FBBF24]">
                       This judge is already assigned to the selected team.
                     </span>
                   ) : (
@@ -519,8 +559,9 @@ export default function JudgesManager({
         </CardContent>
       </Card>
 
+      {/* Assigned Teams Table */}
       <Card>
-        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <CardHeader className="flex flex-col gap-3 border-b border-[#2B3852] sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>
             Assigned Teams ({filteredDetailedAssignments.length})
           </CardTitle>
@@ -530,7 +571,7 @@ export default function JudgesManager({
               aria-label="Filter assignments by event"
               value={rosterEventFilter}
               onChange={(e) => setRosterEventFilter(e.target.value)}
-              className="h-10 rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+              className="h-9 rounded-xl border border-[#2B3852] bg-[#0B1020]/80 px-3 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
             >
               <option value="all">
                 All Events ({detailedAssignments.length})
@@ -543,16 +584,16 @@ export default function JudgesManager({
             </select>
           )}
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {filteredDetailedAssignments.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#8192A2]">
+            <p className="py-6 text-center text-sm text-[#A1AEC2]">
               No judge assignments created yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                  <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                     <th className="py-3 pr-4">Judge</th>
                     <th className="py-3 pr-4">Event</th>
                     <th className="py-3 pr-4">Team</th>
@@ -561,38 +602,41 @@ export default function JudgesManager({
                     <th className="py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E2D4D]">
+                <tbody className="divide-y divide-[#2B3852]/70">
                   {filteredDetailedAssignments.map((row) => {
                     const rowKey = `${row.judgeId}:${row.teamId}`;
                     return (
-                      <tr key={rowKey} className="text-[#F0F4FF]">
-                        <td className="py-3 pr-4">
-                          <p className="font-medium">{row.judgeLabel}</p>
-                          <p className="text-xs text-[#8192A2]">
+                      <tr
+                        key={rowKey}
+                        className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
+                      >
+                        <td className="py-3.5 pr-4">
+                          <p className="font-semibold">{row.judgeLabel}</p>
+                          <p className="text-xs text-[#A1AEC2]">
                             {row.judgeEmail}
                           </p>
                         </td>
-                        <td className="py-3 pr-4 text-[#8192A2]">
+                        <td className="py-3.5 pr-4 text-[#CBD5E1]">
                           {row.eventName}
                         </td>
-                        <td className="py-3 pr-4">
-                          <span className="font-medium">{row.teamName}</span>{" "}
-                          <span className="ml-1 rounded border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-1.5 py-0.5 font-mono text-xs text-[#3A8DFF]">
+                        <td className="py-3.5 pr-4">
+                          <span className="font-semibold">{row.teamName}</span>{" "}
+                          <span className="ml-1 rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                             {row.teamCode}
                           </span>
                         </td>
-                        <td className="py-3 pr-4">
+                        <td className="py-3.5 pr-4">
                           <Badge
                             label={row.isEvaluated ? "Evaluated" : "Pending"}
-                            variant={row.isEvaluated ? "green" : "blue"}
+                            variant={row.isEvaluated ? "green" : "orange"}
                           />
                         </td>
-                        <td className="py-3 pr-4 text-xs text-[#8192A2]">
+                        <td className="py-3.5 pr-4 text-xs tabular-nums text-[#A1AEC2]">
                           {new Date(row.assignedAt).toLocaleDateString()}
                         </td>
-                        <td className="py-3 text-right">
+                        <td className="py-3.5 text-right">
                           {row.isEvaluated ? (
-                            <span className="text-xs text-[#8192A2]">
+                            <span className="text-xs font-medium text-[#A1AEC2]">
                               Locked (evaluated)
                             </span>
                           ) : confirmUnassignKey === rowKey ? (
@@ -641,20 +685,21 @@ export default function JudgesManager({
         </CardContent>
       </Card>
 
+      {/* Registered Judge Accounts */}
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#2B3852]">
           <CardTitle>Judge Accounts</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {judges.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#8192A2]">
+            <p className="py-6 text-center text-sm text-[#A1AEC2]">
               No judge accounts registered yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                  <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                     <th className="py-3 pr-4">Name</th>
                     <th className="py-3 pr-4">Email</th>
                     <th className="py-3 pr-4">Events Assigned</th>
@@ -662,23 +707,28 @@ export default function JudgesManager({
                     <th className="py-3">Evaluations Done</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E2D4D]">
+                <tbody className="divide-y divide-[#2B3852]/70">
                   {judges.map((judge) => (
-                    <tr key={judge.id} className="text-[#F0F4FF]">
-                      <td className="py-3 pr-4 font-medium">
+                    <tr
+                      key={judge.id}
+                      className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
+                    >
+                      <td className="py-3.5 pr-4 font-semibold">
                         {judge.fullName || "Unnamed Judge"}
                       </td>
-                      <td className="py-3 pr-4 text-[#8192A2]">
+                      <td className="py-3.5 pr-4 text-[#A1AEC2]">
                         {judge.email}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3.5 pr-4">
                         <Badge
                           label={`${judge.eventsAssigned}`}
-                          variant="blue"
+                          variant="violet"
                         />
                       </td>
-                      <td className="py-3 pr-4">{judge.teamsAssigned}</td>
-                      <td className="py-3">
+                      <td className="py-3.5 pr-4 font-medium tabular-nums">
+                        {judge.teamsAssigned}
+                      </td>
+                      <td className="py-3.5">
                         <Badge
                           label={`${judge.evaluationsDone}`}
                           variant="green"
@@ -693,27 +743,28 @@ export default function JudgesManager({
         </CardContent>
       </Card>
 
+      {/* Assignment Progress */}
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#2B3852]">
           <CardTitle>Assignment Progress Summary</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {assignmentSummaries.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#8192A2]">
+            <p className="py-6 text-center text-sm text-[#A1AEC2]">
               No judge assignments created yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                  <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                     <th className="py-3 pr-4">Judge</th>
                     <th className="py-3 pr-4">Event</th>
                     <th className="py-3 pr-4">Assigned Teams</th>
                     <th className="py-3">Progress</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E2D4D]">
+                <tbody className="divide-y divide-[#2B3852]/70">
                   {assignmentSummaries.map((row) => {
                     const pct =
                       row.assignedTeams > 0
@@ -724,24 +775,26 @@ export default function JudgesManager({
                     return (
                       <tr
                         key={`${row.judgeId}:${row.eventId}`}
-                        className="text-[#F0F4FF]"
+                        className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
                       >
-                        <td className="py-3 pr-4 font-medium">
+                        <td className="py-3.5 pr-4 font-semibold">
                           {row.judgeLabel}
                         </td>
-                        <td className="py-3 pr-4 text-[#8192A2]">
+                        <td className="py-3.5 pr-4 text-[#CBD5E1]">
                           {row.eventName}
                         </td>
-                        <td className="py-3 pr-4">{row.assignedTeams}</td>
-                        <td className="py-3">
-                          <div className="flex items-center gap-2">
-                            <div className="h-1.5 w-24 rounded-full bg-[#1E2D4D]">
+                        <td className="py-3.5 pr-4 font-medium tabular-nums">
+                          {row.assignedTeams}
+                        </td>
+                        <td className="py-3.5">
+                          <div className="flex items-center gap-2.5">
+                            <div className="h-2 w-28 overflow-hidden rounded-full bg-[#0B1020]">
                               <div
-                                className="h-1.5 rounded-full bg-[#3A8DFF]"
+                                className="es-bar-grow h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
-                            <span className="text-xs text-[#8192A2]">
+                            <span className="text-xs font-medium tabular-nums text-[#A1AEC2]">
                               {row.evaluatedTeams}/{row.assignedTeams}
                             </span>
                           </div>
@@ -758,21 +811,24 @@ export default function JudgesManager({
 
       {canManageAccounts && isAddJudgeOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040711]/75 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Add judge account"
         >
-          <Card className="w-full max-w-lg border-[#3A8DFF]/40 bg-[#0B1020]">
-            <CardHeader className="flex flex-row items-start justify-between gap-4 border-b border-[#1E2D4D] pb-4">
+          <Card className="es-modal-in w-full max-w-lg border-[#2B3852] bg-[#1C2740] shadow-[0_24px_64px_rgba(4,7,17,0.85)]">
+            <CardHeader className="flex flex-row items-start justify-between gap-4 border-b border-[#2B3852] pb-4">
               <div>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <UserPlus className="h-5 w-5 text-[#3A8DFF]" />
+                  <UserPlus className="h-5 w-5 text-[#22D3EE]" />
                   Add Judge Account
                 </CardTitle>
-                <p className="mt-1 text-xs text-[#8192A2]">
+                <p className="mt-1 text-xs text-[#A1AEC2]">
                   Creates an authenticated user with fixed{" "}
-                  <span className="font-mono text-[#3A8DFF]">judge</span> role.
+                  <span className="font-mono font-semibold text-[#C4B5FD]">
+                    judge
+                  </span>{" "}
+                  role.
                 </p>
               </div>
               <Button
@@ -789,7 +845,7 @@ export default function JudgesManager({
 
             <CardContent className="pt-5">
               {addJudgeError && (
-                <div className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                <div className="mb-4 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/14 px-4 py-3 text-sm text-[#FECDD3]">
                   {addJudgeError}
                 </div>
               )}
@@ -846,7 +902,7 @@ export default function JudgesManager({
                       }))
                     }
                   />
-                  <p className="text-xs text-[#8192A2]">
+                  <p className="text-xs text-[#A1AEC2]">
                     Minimum 8 characters with at least one letter and one
                     number.
                   </p>
@@ -872,7 +928,7 @@ export default function JudgesManager({
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 border-t border-[#1E2D4D] pt-4">
+                <div className="flex items-center justify-end gap-3 border-t border-[#2B3852] pt-4">
                   <Button
                     type="button"
                     variant="outline"

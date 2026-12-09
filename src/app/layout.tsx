@@ -5,8 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "EventSphere – Multi-Event Management Platform",
-  description: "Professional event management for 10 events and 250+ participants",
+  title: "EventSphere – Event Judging & Evaluation Platform",
+  description:
+    "Centralized event judging, participant evaluation, and scoring management platform",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

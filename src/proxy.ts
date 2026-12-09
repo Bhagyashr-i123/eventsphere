@@ -45,12 +45,16 @@ export async function proxy(request: NextRequest) {
     }
   );
 
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/api/auth/logout") {
+    return response;
+  }
+
   // Always use getUser() on the server to revalidate the session and refresh cookies.
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const { pathname } = request.nextUrl;
 
   if (!user) {
     if (pathname === "/login") {

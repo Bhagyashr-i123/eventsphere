@@ -44,7 +44,7 @@ export default function JudgeEvaluationsPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[60vh] items-center justify-center text-sm text-[#8192A2]">
+        <div className="flex min-h-[60vh] items-center justify-center text-sm text-[#A1AEC2]">
           Loading evaluation workspace...
         </div>
       }

@@ -9,11 +9,12 @@ interface CardProps {
 
 export default function Card({ children, className = "", title, action }: CardProps) {
   return (
-    <div className={`rounded-2xl ${className}`}
-      style={{ background: "var(--color-card)", border: "1px solid var(--color-border)", boxShadow: "0 4px 24px rgba(0,0,0,0.25)" }}>
+    <div
+      className={`rounded-2xl border border-[#2B3852] bg-[#151D31] text-[#F8FAFC] shadow-[0_8px_28px_rgba(4,7,17,0.4)] transition-all duration-200 ${className}`}
+    >
       {(title || action) && (
-        <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: "1px solid var(--color-border)" }}>
-          {title && <h3 className="font-semibold" style={{ color: "var(--color-text)" }}>{title}</h3>}
+        <div className="flex items-center justify-between border-b border-[#2B3852] px-6 py-4">
+          {title && <h3 className="font-semibold text-[#F8FAFC]">{title}</h3>}
           {action && <div>{action}</div>}
         </div>
       )}

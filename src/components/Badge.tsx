@@ -1,29 +1,24 @@
 interface BadgeProps {
   label: string;
-  variant?: "blue" | "violet" | "green" | "orange" | "red" | "muted";
+  variant?: "blue" | "violet" | "cyan" | "green" | "orange" | "red" | "muted" | "coral";
 }
 
-const styles: Record<string, string> = {
-  blue:   "rgba(58,141,255,0.15)",
-  violet: "rgba(139,92,246,0.15)",
-  green:  "rgba(16,185,129,0.15)",
-  orange: "rgba(245,158,11,0.15)",
-  red:    "rgba(239,68,68,0.15)",
-  muted:  "rgba(129,146,162,0.15)",
-};
-const textStyles: Record<string, string> = {
-  blue:   "var(--color-blue)",
-  violet: "var(--color-violet)",
-  green:  "var(--color-green)",
-  orange: "var(--color-orange)",
-  red:    "var(--color-red)",
-  muted:  "var(--color-muted)",
+const variantClasses: Record<NonNullable<BadgeProps["variant"]>, string> = {
+  blue: "bg-[#22D3EE]/12 text-[#67E8F9] border-[#22D3EE]/30",
+  cyan: "bg-[#22D3EE]/12 text-[#67E8F9] border-[#22D3EE]/30",
+  violet: "bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/35",
+  coral: "bg-[#FB7185]/14 text-[#FDA4AF] border-[#FB7185]/35",
+  green: "bg-[#34D399]/14 text-[#6EE7B7] border-[#34D399]/30",
+  orange: "bg-[#FBBF24]/14 text-[#FDE68A] border-[#FBBF24]/30",
+  red: "bg-[#FB7185]/15 text-[#FDA4AF] border-[#FB7185]/35",
+  muted: "bg-[#1C2740] text-[#A1AEC2] border-[#2B3852]",
 };
 
-export default function Badge({ label, variant = "blue" }: BadgeProps) {
+export default function Badge({ label, variant = "violet" }: BadgeProps) {
   return (
-    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"
-      style={{ background: styles[variant], color: textStyles[variant], border: `1px solid ${textStyles[variant]}40` }}>
+    <span
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${variantClasses[variant]}`}
+    >
       {label}
     </span>
   );

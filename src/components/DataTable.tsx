@@ -14,15 +14,22 @@ interface DataTableProps<T> {
   loading?: boolean;
 }
 
-export default function DataTable<T extends { id?: string | number }>({ columns, data, emptyMessage = "No records found.", loading }: DataTableProps<T>) {
+export default function DataTable<T extends { id?: string | number }>({
+  columns,
+  data,
+  emptyMessage = "No records found.",
+  loading,
+}: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-xl" style={{ border: "1px solid var(--color-border)" }}>
-      <table className="w-full text-sm border-collapse">
+    <div className="overflow-x-auto rounded-2xl border border-[#2B3852] bg-[#151D31] shadow-[0_8px_28px_rgba(4,7,17,0.35)]">
+      <table className="w-full border-collapse text-sm">
         <thead>
-          <tr style={{ background: "var(--color-sidebar)", borderBottom: "1px solid var(--color-border)" }}>
-            {columns.map(col => (
-              <th key={String(col.key)} className={`px-4 py-3 text-left font-semibold text-xs uppercase tracking-wider ${col.className ?? ""}`}
-                style={{ color: "var(--color-muted)" }}>
+          <tr className="border-b border-[#2B3852] bg-[#1C2740]">
+            {columns.map((col) => (
+              <th
+                key={String(col.key)}
+                className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[#A1AEC2] ${col.className ?? ""}`}
+              >
                 {col.label}
               </th>
             ))}
@@ -31,24 +38,38 @@ export default function DataTable<T extends { id?: string | number }>({ columns,
         <tbody>
           {loading ? (
             <tr>
-              <td colSpan={columns.length} className="px-4 py-10 text-center" style={{ color: "var(--color-muted)" }}>
+              <td
+                colSpan={columns.length}
+                className="px-4 py-10 text-center text-[#A1AEC2]"
+              >
                 Loading…
               </td>
             </tr>
           ) : data.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className="px-4 py-10 text-center" style={{ color: "var(--color-muted)" }}>
+              <td
+                colSpan={columns.length}
+                className="px-4 py-10 text-center text-[#A1AEC2]"
+              >
                 {emptyMessage}
               </td>
             </tr>
           ) : (
             data.map((row, i) => (
-              <tr key={row.id ?? i}
-                className="transition-colors hover:bg-white/[0.02]"
-                style={{ borderBottom: "1px solid var(--color-border)" }}>
-                {columns.map(col => (
-                  <td key={String(col.key)} className={`px-4 py-3 ${col.className ?? ""}`} style={{ color: "var(--color-text)" }}>
-                    {col.render ? col.render(row) : String((row as any)[col.key] ?? "")}
+              <tr
+                key={row.id ?? i}
+                className="border-b border-[#2B3852]/70 last:border-b-0 transition-colors hover:bg-[#1C2740]/75"
+              >
+                {columns.map((col) => (
+                  <td
+                    key={String(col.key)}
+                    className={`px-4 py-3 text-[#F8FAFC] ${col.className ?? ""}`}
+                  >
+                    {col.render
+                      ? col.render(row)
+                      : String(
+                          (row as Record<string, unknown>)[String(col.key)] ?? ""
+                        )}
                   </td>
                 ))}
               </tr>

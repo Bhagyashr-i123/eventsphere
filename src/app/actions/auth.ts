@@ -14,6 +14,7 @@ async function clearSupabaseAuthCookies() {
     if (cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token")) {
       cookieStore.set(cookie.name, "", {
         path: "/",
+        expires: new Date(0),
         maxAge: 0,
       });
     }

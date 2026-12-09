@@ -118,10 +118,10 @@ export default function AdminTeamsPage({ searchParams }: AdminTeamsPageProps) {
     <Suspense
       fallback={
         <div className="space-y-4">
-          <div className="h-8 w-64 animate-pulse rounded-lg bg-[#1E2D4D]/60" />
+          <div className="h-8 w-64 animate-pulse rounded-lg bg-[#1C2740]" />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div className="h-52 animate-pulse rounded-2xl border border-[#1E2D4D] bg-[#131B2E]/60" />
-            <div className="h-52 animate-pulse rounded-2xl border border-[#1E2D4D] bg-[#131B2E]/60" />
+            <div className="h-52 animate-pulse rounded-2xl border border-[#2B3852] bg-[#151D31]" />
+            <div className="h-52 animate-pulse rounded-2xl border border-[#2B3852] bg-[#151D31]" />
           </div>
         </div>
       }

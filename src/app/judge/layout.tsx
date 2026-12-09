@@ -21,9 +21,13 @@ async function JudgeAuthGuard({ children }: { children: React.ReactNode }) {
   }));
 
   return (
-    <div className="flex min-h-screen" style={{ background: "var(--color-bg)" }}>
-      <Sidebar role="judge" />
-      <div className="ml-64 flex min-h-screen flex-1 flex-col">
+    <div className="min-h-screen bg-[#0B1020] text-[#F8FAFC]">
+      <Sidebar
+        role="judge"
+        userName={profile.fullName || profile.email}
+        userEmail={profile.email}
+      />
+      <div className="flex min-h-screen flex-1 flex-col lg:pl-64">
         <Topbar
           title=""
           breadcrumbs={[{ label: "EventSphere" }, { label: "Judge" }]}
@@ -32,7 +36,9 @@ async function JudgeAuthGuard({ children }: { children: React.ReactNode }) {
           userRole="Judge"
           searchableTeams={searchableTeams}
         />
-        <main className="flex-1 p-6">{children}</main>
+        <main className="es-animate-in mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          {children}
+        </main>
       </div>
     </div>
   );
@@ -46,7 +52,7 @@ export default function JudgeLayout({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#0B1020] text-sm text-[#8192A2]">
+        <div className="flex min-h-screen items-center justify-center bg-[#0B1020] text-sm font-medium text-[#A1AEC2]">
           Verifying access...
         </div>
       }

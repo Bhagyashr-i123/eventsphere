@@ -44,26 +44,28 @@ async function JudgeHistoryContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#F0F4FF]">Evaluation History</h1>
-        <p className="mt-1 text-sm text-[#8192A2]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+          Evaluation History
+        </h1>
+        <p className="mt-1 text-sm text-[#A1AEC2]">
           Submitted evaluations for {profile.fullName ?? profile.email}.
         </p>
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#2B3852]">
           <CardTitle>Your Submitted Evaluations ({rows.length})</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {rows.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#8192A2]">
+            <p className="py-10 text-center text-sm text-[#A1AEC2]">
               No evaluations submitted yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                  <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                     <th className="py-3 pr-4">Team</th>
                     <th className="py-3 pr-4">Event</th>
                     <th className="py-3 pr-4">Total</th>
@@ -71,19 +73,22 @@ async function JudgeHistoryContent() {
                     <th className="py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E2D4D]">
+                <tbody className="divide-y divide-[#2B3852]/70">
                   {rows.map((row) => (
-                    <tr key={row.id} className="text-[#F0F4FF]">
-                      <td className="py-3 pr-4 font-medium">
+                    <tr
+                      key={row.id}
+                      className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
+                    >
+                      <td className="py-3 pr-4 font-semibold">
                         {teamMap.get(row.team_id) ?? "Assigned Team"}
                       </td>
-                      <td className="py-3 pr-4 text-[#8192A2]">
+                      <td className="py-3 pr-4 text-[#A1AEC2]">
                         {eventMap.get(row.event_id) ?? "Event"}
                       </td>
-                      <td className="py-3 pr-4 font-bold text-[#3A8DFF]">
+                      <td className="py-3 pr-4 font-bold tabular-nums text-[#22D3EE]">
                         {row.total_score}/100
                       </td>
-                      <td className="py-3 pr-4 text-xs text-[#8192A2]">
+                      <td className="py-3 pr-4 text-xs tabular-nums text-[#A1AEC2]">
                         {new Date(row.submitted_at).toLocaleString()}
                       </td>
                       <td className="py-3">
@@ -105,7 +110,7 @@ export default function JudgeHistoryPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-48 animate-pulse rounded-2xl border border-[#1E2D4D] bg-[#131B2E]/60" />
+        <div className="h-48 animate-pulse rounded-2xl border border-[#2B3852] bg-[#151D31]" />
       }
     >
       <JudgeHistoryContent />

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import {
   AlertCircle,
+  Award,
   ChevronDown,
   ChevronUp,
   Save,
@@ -40,8 +41,8 @@ const RANK_LABELS: Record<number, string> = {
 
 const RANK_BADGE_VARIANT: Record<number, "orange" | "blue" | "violet"> = {
   1: "orange",
-  2: "blue",
-  3: "violet",
+  2: "violet",
+  3: "blue",
 };
 
 export default function AdminResultsClient({
@@ -246,11 +247,13 @@ export default function AdminResultsClient({
   }
 
   return (
-    <div className="space-y-6 text-[#F0F4FF]">
+    <div className="space-y-6 text-[#F8FAFC]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Results &amp; Winners</h1>
-          <p className="mt-1 text-sm text-[#8192A2]">
+          <h1 className="text-2xl font-bold tracking-tight">
+            Results &amp; Winners
+          </h1>
+          <p className="mt-1 text-sm text-[#A1AEC2]">
             Compare computed team standings and manually record 1st, 2nd, and
             3rd place winners.
           </p>
@@ -262,7 +265,7 @@ export default function AdminResultsClient({
               aria-label="Select event for results"
               value={effectiveEventId}
               onChange={(e) => handleEventChange(e.target.value)}
-              className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+              className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#151D31] px-3.5 text-sm font-medium text-[#F8FAFC] shadow-[0_4px_14px_rgba(4,7,17,0.35)] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
             >
               {events.map((ev) => (
                 <option key={ev.id} value={ev.id}>
@@ -274,8 +277,8 @@ export default function AdminResultsClient({
         )}
       </div>
 
-      <div className="flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-        <ShieldAlert className="h-4 w-4 shrink-0" />
+      <div className="flex items-center gap-3 rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/12 px-4 py-3 text-sm text-[#FDE68A]">
+        <ShieldAlert className="h-4 w-4 shrink-0 text-[#FBBF24]" />
         <span>
           Results and winners are strictly internal to Super Admins. Winners are
           never declared automatically or published publicly.
@@ -284,10 +287,10 @@ export default function AdminResultsClient({
 
       {feedback && (
         <div
-          className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm ${
+          className={`es-dropdown-in flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium ${
             feedback.type === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/40 bg-red-500/10 text-red-200"
+              ? "border-[#34D399]/40 bg-[#34D399]/14 text-[#A7F3D0]"
+              : "border-[#FB7185]/45 bg-[#FB7185]/14 text-[#FECDD3]"
           }`}
         >
           <span>{feedback.text}</span>
@@ -305,11 +308,13 @@ export default function AdminResultsClient({
       {events.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Trophy className="mx-auto mb-3 h-8 w-8 text-[#8192A2]" />
-            <p className="text-base font-medium text-[#F0F4FF]">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2B3852] bg-[#1C2740] text-[#FBBF24]">
+              <Trophy className="h-5 w-5" />
+            </div>
+            <p className="text-base font-semibold text-[#F8FAFC]">
               No events created yet.
             </p>
-            <p className="mt-1 text-sm text-[#8192A2]">
+            <p className="mt-1 text-sm text-[#A1AEC2]">
               Create an event, collect judge evaluations, and then select
               winners here.
             </p>
@@ -317,29 +322,36 @@ export default function AdminResultsClient({
         </Card>
       ) : (
         <>
-          <Card className="border-[#3A8DFF]/30">
-            <CardHeader>
+          {/* Manual Podium Selection */}
+          <Card className="border-[#8B5CF6]/35">
+            <CardHeader className="border-b border-[#2B3852]">
               <CardTitle className="flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-amber-400" />
+                <Trophy className="h-5 w-5 text-[#FBBF24]" />
                 Manual Winner Selection
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-5">
               {eventTeamsSorted.length === 0 ? (
-                <p className="py-4 text-sm text-[#8192A2]">
+                <p className="py-4 text-sm text-[#A1AEC2]">
                   No eligible active teams in this event yet.
                 </p>
               ) : (
                 <form onSubmit={handleSaveWinners} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    <div className="space-y-2">
-                      <Label htmlFor="winner-first">1st Place Winner *</Label>
+                    <div className="space-y-2 rounded-xl border border-[#FBBF24]/45 bg-gradient-to-br from-[#FBBF24]/16 to-[#1C2740] p-4">
+                      <Label
+                        htmlFor="winner-first"
+                        className="flex items-center gap-1.5 text-[#FDE68A]"
+                      >
+                        <Award className="h-3.5 w-3.5 text-[#FBBF24]" />
+                        1st Place Winner *
+                      </Label>
                       <select
                         id="winner-first"
                         required
                         value={activeFirstId}
                         onChange={(e) => setFirstTeamId(e.target.value)}
-                        className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                        className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/85 px-3 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                       >
                         <option value="">Select 1st place...</option>
                         {eventTeamsSorted.map((t) => (
@@ -353,15 +365,19 @@ export default function AdminResultsClient({
                       </select>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="winner-second">
+                    <div className="space-y-2 rounded-xl border border-[#8B5CF6]/45 bg-gradient-to-br from-[#8B5CF6]/16 to-[#1C2740] p-4">
+                      <Label
+                        htmlFor="winner-second"
+                        className="flex items-center gap-1.5 text-[#DDD6FE]"
+                      >
+                        <Award className="h-3.5 w-3.5 text-[#A78BFA]" />
                         2nd Place Winner (Optional)
                       </Label>
                       <select
                         id="winner-second"
                         value={activeSecondId}
                         onChange={(e) => setSecondTeamId(e.target.value)}
-                        className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                        className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/85 px-3 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                       >
                         <option value="">None</option>
                         {eventTeamsSorted.map((t) => (
@@ -375,15 +391,19 @@ export default function AdminResultsClient({
                       </select>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="winner-third">
+                    <div className="space-y-2 rounded-xl border border-[#22D3EE]/40 bg-gradient-to-br from-[#22D3EE]/14 to-[#1C2740] p-4">
+                      <Label
+                        htmlFor="winner-third"
+                        className="flex items-center gap-1.5 text-[#A5F3FC]"
+                      >
+                        <Award className="h-3.5 w-3.5 text-[#22D3EE]" />
                         3rd Place Winner (Optional)
                       </Label>
                       <select
                         id="winner-third"
                         value={activeThirdId}
                         onChange={(e) => setThirdTeamId(e.target.value)}
-                        className="flex h-11 w-full rounded-xl border border-[#1E2D4D] bg-[#0B1020]/70 px-3.5 py-2 text-sm text-[#F0F4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A8DFF]"
+                        className="flex h-10 w-full rounded-xl border border-[#2B3852] bg-[#0B1020]/85 px-3 py-2 text-sm text-[#F8FAFC] focus-visible:border-[#8B5CF6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/35"
                       >
                         <option value="">None</option>
                         {eventTeamsSorted.map((t) => (
@@ -399,8 +419,8 @@ export default function AdminResultsClient({
                   </div>
 
                   {hasDuplicatePodiumSelection && (
-                    <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
-                      <AlertCircle className="h-4 w-4 shrink-0" />
+                    <div className="flex items-center gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/14 px-3.5 py-2.5 text-xs font-medium text-[#FECDD3]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#FB7185]" />
                       <span>
                         Each rank must select a different team before saving.
                       </span>
@@ -409,8 +429,8 @@ export default function AdminResultsClient({
 
                   {!hasDuplicatePodiumSelection &&
                     hasUnevaluatedWinnerSelected && (
-                      <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
-                        <AlertCircle className="h-4 w-4 shrink-0" />
+                      <div className="flex items-center gap-2 rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/12 px-3.5 py-2.5 text-xs font-medium text-[#FDE68A]">
+                        <AlertCircle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                         <span>
                           Note: One or more selected teams currently have 0
                           submitted evaluations.
@@ -418,7 +438,7 @@ export default function AdminResultsClient({
                       </div>
                     )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2B3852] pt-4">
                     <div>
                       {savedPodiumForEvent.hasSaved &&
                         (confirmClear ? (
@@ -477,15 +497,16 @@ export default function AdminResultsClient({
             </CardContent>
           </Card>
 
+          {/* Standings */}
           <Card>
-            <CardHeader>
+            <CardHeader className="border-b border-[#2B3852]">
               <CardTitle>
                 Event Score Comparison &amp; Standings ({eventTeamsSorted.length})
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-4">
               {eventTeamsSorted.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#8192A2]">
+                <p className="py-8 text-center text-sm text-[#A1AEC2]">
                   No active teams registered for this event yet.
                 </p>
               ) : (
@@ -499,20 +520,20 @@ export default function AdminResultsClient({
                     return (
                       <div
                         key={team.teamId}
-                        className="rounded-xl border border-[#1E2D4D] bg-[#0B1020]/50 p-4 space-y-3"
+                        className="space-y-3 rounded-xl border border-[#2B3852] bg-[#1C2740]/70 p-4 transition-colors hover:border-[#3F5378] hover:bg-[#1C2740]"
                       >
                         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-xs text-[#8192A2]">
+                              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-[#2B3852] bg-[#0B1020] px-1.5 font-mono text-xs font-semibold text-[#CBD5E1]">
                                 {team.averageTotalScore != null
                                   ? `#${idx + 1}`
                                   : "—"}
                               </span>
-                              <p className="font-semibold text-[#F0F4FF]">
+                              <p className="font-bold text-[#F8FAFC]">
                                 {team.teamName}
                               </p>
-                              <span className="rounded border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-2 py-0.5 font-mono text-xs text-[#3A8DFF]">
+                              <span className="rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-2 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                                 {team.teamCode}
                               </span>
                               {savedRow?.rank != null && (
@@ -528,9 +549,9 @@ export default function AdminResultsClient({
                               )}
                             </div>
 
-                            <p className="text-xs text-[#8192A2]">
+                            <p className="text-xs text-[#A1AEC2]">
                               Project:{" "}
-                              <strong className="font-medium text-[#F0F4FF]">
+                              <strong className="font-semibold text-[#F8FAFC]">
                                 {team.projectTitle || "No project title set"}
                               </strong>{" "}
                               · Evaluations: {team.evaluationCount}{" "}
@@ -541,11 +562,11 @@ export default function AdminResultsClient({
                           </div>
 
                           <div className="flex flex-wrap items-center gap-3">
-                            <div className="text-right">
-                              <p className="text-[11px] uppercase text-[#8192A2]">
+                            <div className="rounded-xl border border-[#8B5CF6]/35 bg-[#151D31] px-3.5 py-1.5 text-right">
+                              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A1AEC2]">
                                 Average Score
                               </p>
-                              <p className="text-lg font-bold tabular-nums text-[#3A8DFF]">
+                              <p className="text-lg font-bold tabular-nums text-[#C4B5FD]">
                                 {team.averageTotalScore != null
                                   ? `${team.averageTotalScore}/100`
                                   : "No scores"}
@@ -576,10 +597,10 @@ export default function AdminResultsClient({
                         </div>
 
                         {isExpanded && team.evaluationCount > 0 && (
-                          <div className="overflow-x-auto rounded-lg border border-[#1E2D4D] bg-[#131B2E]/60 p-3">
+                          <div className="es-dropdown-in overflow-x-auto rounded-xl border border-[#2B3852] bg-[#0B1020]/70 p-3.5">
                             <table className="w-full text-left text-xs">
                               <thead>
-                                <tr className="border-b border-[#1E2D4D] uppercase text-[#8192A2]">
+                                <tr className="border-b border-[#2B3852] font-semibold uppercase tracking-wider text-[#A1AEC2]">
                                   <th className="py-2 pr-3">Judge</th>
                                   <th className="py-2 pr-3">Innov</th>
                                   <th className="py-2 pr-3">Exec</th>
@@ -589,31 +610,31 @@ export default function AdminResultsClient({
                                   <th className="py-2">Feedback</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-[#1E2D4D]">
+                              <tbody className="divide-y divide-[#2B3852]/70">
                                 {team.evaluations.map((ev) => (
                                   <tr
                                     key={ev.evaluationId}
-                                    className="align-top text-[#F0F4FF]"
+                                    className="align-top text-[#F8FAFC]"
                                   >
-                                    <td className="py-2 pr-3 font-medium">
+                                    <td className="py-2.5 pr-3 font-semibold">
                                       {ev.judgeName}
                                     </td>
-                                    <td className="py-2 pr-3 text-[#3A8DFF]">
+                                    <td className="py-2.5 pr-3 font-medium tabular-nums text-[#C4B5FD]">
                                       {ev.scoreInnovation}/25
                                     </td>
-                                    <td className="py-2 pr-3 text-[#8B5CF6]">
+                                    <td className="py-2.5 pr-3 font-medium tabular-nums text-[#67E8F9]">
                                       {ev.scoreExecution}/25
                                     </td>
-                                    <td className="py-2 pr-3 text-emerald-400">
+                                    <td className="py-2.5 pr-3 font-medium tabular-nums text-[#6EE7B7]">
                                       {ev.scorePresentation}/25
                                     </td>
-                                    <td className="py-2 pr-3 text-amber-400">
+                                    <td className="py-2.5 pr-3 font-medium tabular-nums text-[#FDA4AF]">
                                       {ev.scoreImpact}/25
                                     </td>
-                                    <td className="py-2 pr-3 font-bold">
+                                    <td className="py-2.5 pr-3 font-bold tabular-nums">
                                       {ev.totalScore}/100
                                     </td>
-                                    <td className="py-2 text-[#8192A2]">
+                                    <td className="py-2.5 text-[#CBD5E1]">
                                       {ev.comments?.trim()
                                         ? ev.comments
                                         : "No feedback provided"}
@@ -632,22 +653,23 @@ export default function AdminResultsClient({
             </CardContent>
           </Card>
 
+          {/* Recorded Winners Across Events */}
           <Card>
-            <CardHeader>
+            <CardHeader className="border-b border-[#2B3852]">
               <CardTitle>
                 Recorded Winners Across Events ({recordedResults.length})
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-4">
               {recordedResults.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#8192A2]">
+                <p className="py-8 text-center text-sm text-[#A1AEC2]">
                   No winners recorded yet.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                      <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                         <th className="py-3 pr-4">Place</th>
                         <th className="py-3 pr-4">Event</th>
                         <th className="py-3 pr-4">Team</th>
@@ -656,10 +678,13 @@ export default function AdminResultsClient({
                         <th className="py-3">Recorded</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#1E2D4D]">
+                    <tbody className="divide-y divide-[#2B3852]/70">
                       {recordedResults.map((row) => (
-                        <tr key={row.id} className="text-[#F0F4FF]">
-                          <td className="py-3 pr-4">
+                        <tr
+                          key={row.id}
+                          className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
+                        >
+                          <td className="py-3.5 pr-4">
                             {row.rank != null ? (
                               <Badge
                                 label={
@@ -671,24 +696,24 @@ export default function AdminResultsClient({
                               "—"
                             )}
                           </td>
-                          <td className="py-3 pr-4 text-[#8192A2]">
+                          <td className="py-3.5 pr-4 text-[#CBD5E1]">
                             {row.eventName}
                           </td>
-                          <td className="py-3 pr-4 font-medium">
+                          <td className="py-3.5 pr-4 font-semibold">
                             {row.teamName}{" "}
-                            <span className="ml-1 rounded border border-[#3A8DFF]/40 bg-[#3A8DFF]/10 px-1.5 py-0.5 font-mono text-xs text-[#3A8DFF]">
+                            <span className="ml-1 rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/12 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#67E8F9]">
                               {row.teamCode}
                             </span>
                           </td>
-                          <td className="py-3 pr-4 text-[#8192A2]">
+                          <td className="py-3.5 pr-4 text-[#CBD5E1]">
                             {row.projectTitle || "No project title"}
                           </td>
-                          <td className="py-3 pr-4 font-semibold text-[#3A8DFF]">
+                          <td className="py-3.5 pr-4 font-bold tabular-nums text-[#22D3EE]">
                             {row.averageScore != null
                               ? `${row.averageScore}/100`
                               : "No scores"}
                           </td>
-                          <td className="py-3 text-xs text-[#8192A2]">
+                          <td className="py-3.5 text-xs tabular-nums text-[#A1AEC2]">
                             {new Date(row.createdAt).toLocaleDateString()}
                           </td>
                         </tr>

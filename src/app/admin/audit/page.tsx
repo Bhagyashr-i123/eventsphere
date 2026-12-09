@@ -32,45 +32,50 @@ async function AuditContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#F0F4FF]">Audit Logs</h1>
-        <p className="mt-1 text-sm text-[#8192A2]">
-          System activity trail recorded in Supabase.
+        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+          Audit Logs
+        </h1>
+        <p className="mt-1 text-sm text-[#A1AEC2]">
+          Immutable system activity trail recorded in Supabase.
         </p>
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#2B3852]">
           <CardTitle>Activity Log ({logRows.length})</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-4">
           {logRows.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#8192A2]">
+            <p className="py-10 text-center text-sm text-[#A1AEC2]">
               No audit log entries recorded yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#1E2D4D] text-xs uppercase text-[#8192A2]">
+                  <tr className="border-b border-[#2B3852] text-xs font-semibold uppercase tracking-wider text-[#A1AEC2]">
                     <th className="py-3 pr-4">Actor</th>
                     <th className="py-3 pr-4">Action</th>
                     <th className="py-3 pr-4">Entity</th>
                     <th className="py-3">Timestamp</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1E2D4D]">
+                <tbody className="divide-y divide-[#2B3852]/70">
                   {logRows.map((log) => (
-                    <tr key={log.id} className="text-[#F0F4FF]">
-                      <td className="py-3 pr-4 text-[#3A8DFF]">
+                    <tr
+                      key={log.id}
+                      className="text-[#F8FAFC] transition-colors hover:bg-[#1C2740]/75"
+                    >
+                      <td className="py-3 pr-4 font-medium text-[#C4B5FD]">
                         {log.user_id
                           ? profileMap.get(log.user_id) ?? log.user_id
                           : "System"}
                       </td>
-                      <td className="py-3 pr-4">{log.action}</td>
+                      <td className="py-3 pr-4 font-medium">{log.action}</td>
                       <td className="py-3 pr-4">
                         <Badge label={log.entity || "system"} variant="muted" />
                       </td>
-                      <td className="py-3 text-xs text-[#8192A2]">
+                      <td className="py-3 text-xs tabular-nums text-[#A1AEC2]">
                         {new Date(log.created_at).toLocaleString()}
                       </td>
                     </tr>
@@ -89,7 +94,7 @@ export default function AdminAuditPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-48 animate-pulse rounded-2xl border border-[#1E2D4D] bg-[#131B2E]/60" />
+        <div className="h-48 animate-pulse rounded-2xl border border-[#2B3852] bg-[#151D31]" />
       }
     >
       <AuditContent />

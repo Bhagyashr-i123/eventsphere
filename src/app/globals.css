@@ -1,37 +1,135 @@
 @import "tailwindcss";
 
-/* ── EventSphere Design Tokens ──────────────────────────────── */
+/* ── EventSphere Midnight SaaS Design Tokens ────────────────── */
 @theme {
   --color-bg:        #0B1020;
-  --color-sidebar:   #10172A;
-  --color-card:      #151E33;
-  --color-border:    #1E2D4D;
-  --color-blue:      #3A8DFF;
-  --color-blue-dark: #2563EB;
+  --color-sidebar:   #080D19;
+  --color-surface:   #1C2740;
+  --color-card:      #151D31;
+  --color-border:    #2B3852;
+  --color-blue:      #8B5CF6;
+  --color-blue-dark: #7C3AED;
   --color-violet:    #8B5CF6;
-  --color-green:     #10B981;
-  --color-orange:    #F59E0B;
-  --color-red:       #EF4444;
-  --color-text:      #F0F4FF;
-  --color-muted:     #8192A2;
+  --color-cyan:      #22D3EE;
+  --color-coral:     #FB7185;
+  --color-green:     #34D399;
+  --color-orange:    #FBBF24;
+  --color-red:       #FB7185;
+  --color-text:      #F8FAFC;
+  --color-muted:     #A1AEC2;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 html, body {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(139, 92, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 90% 0%, rgba(34, 211, 238, 0.08), transparent 55%);
+  background-attachment: fixed;
   color: var(--color-text);
   min-height: 100%;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--color-sidebar); }
-::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-blue); }
+::-webkit-scrollbar-track { background: #080D19; }
+::-webkit-scrollbar-thumb { background: #2B3852; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #41547A; }
 
 /* Focus ring */
 *:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-violet);
   outline-offset: 2px;
+}
+
+/* Lightweight SaaS animations */
+@keyframes esFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes esModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes esDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes esBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes esFloatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -16px, 0) scale(1.05);
+  }
+}
+
+.es-animate-in {
+  animation: esFadeSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.es-modal-in {
+  animation: esModalIn 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.es-dropdown-in {
+  animation: esDropdownIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.es-bar-grow {
+  transform-origin: left center;
+  animation: esBarGrow 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.es-float-orb {
+  animation: esFloatOrb 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-animate-in,
+  .es-modal-in,
+  .es-dropdown-in,
+  .es-bar-grow,
+  .es-float-orb {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
